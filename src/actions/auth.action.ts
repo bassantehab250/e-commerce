@@ -14,7 +14,7 @@ export async function userRegister(data:RegisterSchemaType){
 
     } catch (err) {}
 }
-
+// call api function in authOptions.ts
 export async function userLogin(data:LoginSchemaType){
 
 }

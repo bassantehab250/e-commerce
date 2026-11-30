@@ -1,23 +1,13 @@
 "use client";
-
 import { useState } from "react";
-import { updateProductQuntity } from "@/actions/cart.action";
+import { removeProductFromCart, updateProductQuntity } from "@/actions/cart.action";
 import { FaMinus, FaPlus, FaTrash } from "react-icons/fa6";
 import { toast } from "sonner";
-
-export interface CartItemProps {
-  id: string;
-  title: string;
-  image: string;
-  category: string;
-  sku: string;
-  price: number;
-  count: number;
-  onCartChange: (cart: any) => void; // updates the cart state in the page
-}
+import { CartItemProps } from "@/api/types/cart.type";
 
 export default function CartItem({ id, title, image, category, sku, price, count, onCartChange }: CartItemProps) {
   const [updating, setUpdating] = useState(false);
+  const [removing,setRemoving]=useState(false)
 
   async function updateProduct(newCount: number) {
     setUpdating(true);
@@ -31,6 +21,17 @@ export default function CartItem({ id, title, image, category, sku, price, count
       toast.error(res.message ?? "Something went wrong", { position: "top-center" });
     }
   }
+async function removeProduct(id:string){
+  setRemoving(true)
+ const res = await removeProductFromCart(id)
+ setRemoving(false)
+ if (res.status === "success") {
+    onCartChange(res.data);    
+    toast.success("Product removed", { position: "top-center", duration: 2000 });
+  } else {
+    toast.error(res.message ?? "Something went wrong", { position: "top-center", duration: 2000 });
+  }
+}
 
   return (
     <article className="flex flex-col gap-5 rounded-xl border border-slate-100 bg-white p-5 shadow-sm sm:flex-row">
@@ -86,7 +87,11 @@ export default function CartItem({ id, title, image, category, sku, price, count
                 <span className="ml-0.5 text-xs font-normal text-slate-400">EGP</span>
               </p>
             </div>
-            <button aria-label="Remove item" className="flex h-10 w-10 items-center justify-center rounded-lg border border-red-100 bg-red-50 text-red-500 hover:bg-red-100">
+            <button
+            disabled={removing}
+             onClick={()=>{
+              removeProduct(id)
+            }} aria-label="Remove item" className="flex h-10 w-10 items-center justify-center rounded-lg border border-red-100 bg-red-50 text-red-500 hover:bg-red-100">
               <FaTrash className="text-sm" />
             </button>
           </div>

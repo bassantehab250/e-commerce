@@ -6,29 +6,15 @@ import { FaCartShopping, FaArrowLeft, FaTrash } from "react-icons/fa6";
 import CartItem from "../_components/CartItem/CartItem";
 import OrderSummary from "../_components/OrderSummary/OrderSummary";
 import EmptyCart from "../_components/EmptyCart/EmptyCart";
-import { getLoggedUserCart } from "@/actions/cart.action";
+import { clearAllCartProduct, getLoggedUserCart } from "@/actions/cart.action";
+import { CartData } from "@/api/types/cart.type";
+import { toast } from "sonner";
 
-// shape of the cart that comes back from the API
-interface CartProduct {
-  _id: string;
-  count: number;
-  price: number;
-  product: {
-    id: string;
-    title: string;
-    imageCover: string;
-    category: { name: string };
-  };
-}
-
-interface CartData {
-  totalCartPrice: number;
-  products: CartProduct[];
-}
 
 export default function Cart() {
   const [cart, setCart] = useState<CartData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [clearing, setClearing] = useState(false);
 
   async function getUserCart() {
     const res = await getLoggedUserCart();
@@ -36,6 +22,17 @@ export default function Cart() {
       setCart(res.data);
     }
     setLoading(false);
+  }
+  async function removeAllProuduct(){
+    setClearing(true)
+   const res = await clearAllCartProduct()
+    setClearing(false)
+     if (res.status === "success") {
+    setCart(null); 
+    toast.success("Cart cleared", { position: "top-center" });
+  } else {
+    toast.error(res.status ?? "Something went wrong", { position: "top-center" });
+  }
   }
 
   useEffect(() => {
@@ -72,6 +69,7 @@ export default function Cart() {
           <div className="space-y-4">
             {cart.products.map(({ _id, count, price, product }) => (
               <CartItem
+              onCartChange={setCart}
                 key={_id}
                 id={product.id}
                 title={product.title}
@@ -88,7 +86,9 @@ export default function Cart() {
             <Link href="/shop" className="flex items-center gap-2 text-green-600 hover:underline">
               <FaArrowLeft className="text-xs" /> Continue Shopping
             </Link>
-            <button className="flex items-center gap-2 text-slate-500 hover:text-red-500">
+            <button onClick={()=>{
+              removeAllProuduct()
+            }} className="flex items-center gap-2 text-slate-500 hover:text-red-500">
               <FaTrash className="text-xs" /> Clear all items
             </button>
           </div>

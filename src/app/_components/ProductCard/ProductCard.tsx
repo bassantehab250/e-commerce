@@ -8,9 +8,10 @@ import {
   FaRegStar,
   FaPlus,
 } from "react-icons/fa6";
+import AddToWishlistButton from "../AddToWishlistButton/AddToWishlistButton";
 import AddToCartButton from "../AddToCartButton/AddToCartButton";
+
 const cardActions = [
-  { label: "Add to wishlist", icon: FaRegHeart },
   { label: "Compare", icon: FaRotate },
   { label: "Quick view", icon: FaRegEye },
 ];
@@ -21,7 +22,6 @@ export default function ProductCard({ product }:{product :ProductType}) {
         <article className="group relative flex w-full flex-col rounded-lg border border-slate-200 bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
           {/* Image + side actions */}
           <div className="relative flex aspect-square items-center justify-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={product.imageCover}
               alt={product.title}
@@ -29,6 +29,7 @@ export default function ProductCard({ product }:{product :ProductType}) {
             />
 
             <div className="absolute top-0 right-0 flex flex-col gap-2">
+              <AddToWishlistButton productId={product._id} variant="icon" />
               {cardActions.map(({ label, icon: Icon }) => (
                 <button
                   key={label}
@@ -70,7 +71,7 @@ export default function ProductCard({ product }:{product :ProductType}) {
                     {product.price} EGP
                   </span>
                   <span className="text-sm text-slate-500 line-through">
-                    {product.price} EGP
+                    {product.priceAfterDiscount} EGP
                   </span>
                 </>
               ) : (

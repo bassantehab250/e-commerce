@@ -13,7 +13,7 @@ export default function AddToCartButton({
   async function handleAdd() {
     // your logic here (use productId)
    const res = await addToCart(productId);
-   async function handleAdd() {
+
   try {
     const res = await addToCart(productId);
 
@@ -26,7 +26,7 @@ export default function AddToCartButton({
       error instanceof Error ? error.message : "Something went wrong"
     );
   }
-}
+
 //    console.log(res)
   }
 
@@ -52,7 +52,7 @@ export default function AddToCartButton({
       onClick={(e) => {
         e.preventDefault();
         handleAdd();
-      }}
+            }}
       className="flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 py-3.5 font-medium text-white shadow-lg shadow-green-600/30 hover:bg-green-700"
     >
       <FaCartShopping /> Add to Cart

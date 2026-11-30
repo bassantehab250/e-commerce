@@ -80,3 +80,55 @@ export async function updateProductQuntity(productId:string,count:number) {
 
   return data;
 }
+/*
+===========================================================>
+*/ 
+export async function removeProductFromCart(productId:string) {
+  const token = await getMyToken();
+
+  if (!token) {
+    throw new Error("Please Login first...");
+  }
+
+  const res = await fetch(`https://ecommerce.routemisr.com/api/v2/cart/${productId}`, {
+    method: "DELETE",
+    headers: {
+      token,
+      "content-type": "application/json",
+    },
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "Failed to remove product to cart");
+  }
+
+  return data;
+}
+/*
+===========================================================>
+*/ 
+export async function clearAllCartProduct() {
+  const token = await getMyToken();
+
+  if (!token) {
+    throw new Error("Please Login first...");
+  }
+
+  const res = await fetch(`https://ecommerce.routemisr.com/api/v2/cart`, {
+    method: "DELETE",
+    headers: {
+      token,
+      "content-type": "application/json",
+    },
+  });
+
+  const data = await res.json();
+
+  if (!res.ok) {
+    throw new Error(data.message || "Failed to remove all product from cart");
+  }
+
+  return data;
+}

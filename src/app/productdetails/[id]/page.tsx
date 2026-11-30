@@ -18,6 +18,7 @@ import {
 import { getSingleProduct } from "@/api/services/routemisr.service";
 import AddToCartButton from "@/app/_components/AddToCartButton/AddToCartButton";
 import { notFound } from "next/navigation";
+import AddToWishlistButton from "@/app/_components/AddToWishlistButton/AddToWishlistButton";
 
 const breadcrumb = [
   { label: "Home", href: "/" },
@@ -139,7 +140,7 @@ const id = params.id
             </button>
           </div>
           <div className="mt-4 flex gap-3">
-            <button className={`${outlineBtn} flex-1`}><FaRegHeart /> Add to Wishlist</button>
+            <AddToWishlistButton productId={myProduct._id}/>
             <button aria-label="Share" className={`${outlineBtn} w-12`}><FaShareNodes /></button>
           </div>
 
