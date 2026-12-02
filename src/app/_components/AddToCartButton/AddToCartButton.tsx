@@ -11,9 +11,6 @@ export default function AddToCartButton({
   variant?: "icon" | "full";
 }) {
   async function handleAdd() {
-    // your logic here (use productId)
-   const res = await addToCart(productId);
-
   try {
     const res = await addToCart(productId);
 

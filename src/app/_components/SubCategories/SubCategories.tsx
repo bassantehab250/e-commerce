@@ -12,7 +12,6 @@ export default async function SubCategories({ id, categoryName }: { id: string; 
         <FaArrowLeft /> Back to Categories
       </Link>
       
-{/* problem her in subcategories i put ?  */}
 
 
 

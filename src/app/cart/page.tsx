@@ -15,11 +15,13 @@ export default function Cart() {
   const [cart, setCart] = useState<CartData | null>(null);
   const [loading, setLoading] = useState(true);
   const [clearing, setClearing] = useState(false);
+  const [cartId,setcartId]=useState("")
 
   async function getUserCart() {
     const res = await getLoggedUserCart();
     if (res.status === "success") {
       setCart(res.data);
+      setcartId(res.cartId)
     }
     setLoading(false);
   }
@@ -45,7 +47,7 @@ export default function Cart() {
   const itemsCount = cart.products.reduce((sum, p) => sum + p.count, 0);
 
   return (
-    <main className="mx-auto max-w-7xl px-2 py-4 sm:px-6">
+    <main className=" max-w-7xl px-2 py-4 sm:px-6">
       {/* Breadcrumb */}
       <nav className="flex items-center gap-2 text-sm text-slate-500">
         <Link href="/" className="hover:text-green-600">Home</Link> /
@@ -95,7 +97,7 @@ export default function Cart() {
         </div>
 
         {/* Summary */}
-        <OrderSummary itemsCount={itemsCount} subtotal={cart.totalCartPrice} />
+        <OrderSummary cartId={cartId} itemsCount={itemsCount} subtotal={cart.totalCartPrice} />
       </div>
     </main>
   );

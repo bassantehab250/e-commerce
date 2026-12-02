@@ -8,7 +8,18 @@ export async function getMyToken() {
     token: myToken,
     secret: process.env.NEXTAUTH_SECRET!,
   });
-//   console.log("decodedToken", decodedToken);
   const token = decodedToken?.routeToken;
   return token
+}
+
+export async function getUserId() {
+  const cookie = await cookies();
+  const myToken = cookie.get("next-auth.session-token")?.value;
+
+  const decodedToken = await decode({
+    token: myToken,
+    secret: process.env.NEXTAUTH_SECRET!,
+  });
+
+  return decodedToken?.id as string | undefined;
 }

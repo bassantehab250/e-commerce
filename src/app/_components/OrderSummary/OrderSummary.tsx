@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FaBagShopping, FaTruck, FaTag, FaLock, FaShieldHalved, FaArrowLeft } from "react-icons/fa6";
 
-export default function OrderSummary({ itemsCount, subtotal }: { itemsCount: number; subtotal: number }) {
+export default function OrderSummary({ itemsCount, subtotal ,cartId }: { itemsCount: number; subtotal: number ;cartId:string}) {
   return (
     <aside className="h-fit overflow-hidden rounded-xl border border-slate-100 bg-white shadow-sm">
       {/* Header */}
@@ -49,9 +49,9 @@ export default function OrderSummary({ itemsCount, subtotal }: { itemsCount: num
           <FaTag /> Apply Promo Code
         </button>
 
-        <button className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 py-3.5 font-medium text-white shadow-lg shadow-green-600/30 hover:bg-green-700">
+        <Link href={`/checkout/${cartId}`} className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg bg-green-600 py-3.5 font-medium text-white shadow-lg shadow-green-600/30 hover:bg-green-700">
           <FaLock className="text-sm" /> Secure Checkout
-        </button>
+        </Link>
 
         <div className="mt-4 flex items-center justify-center gap-4 text-xs text-slate-500">
           <span className="flex items-center gap-1.5"><FaShieldHalved className="text-green-600" /> Secure Payment</span>

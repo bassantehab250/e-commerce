@@ -28,9 +28,7 @@ interface Item {
 }
 const navLinks: Item[] = [
   { label: "Home", href: "/" },
-
   { label: "Shop", href: "/shop" },
-
   {
     label: "Categories",
     href: "/categories",
@@ -42,10 +40,8 @@ const navLinks: Item[] = [
       { label: "Beauty & Health", href: "#" },
     ],
   },
-
   { label: "Brands", href: "/brands" },
 ];
-
 const actions: Item[] = [
   {
     label: "Wishlist",
@@ -193,11 +189,8 @@ export default function FreshCartNavbar() {
                           ? "text-green-600"
                           : "text-slate-700 hover:text-green-600"
                       }`}
-                    >
-                      {item.label}
-
-                      <FaChevronDown
-                        className={`text-xs transition-transform duration-200 ${
+                    >{item.label}<FaChevronDown
+                    className={`text-xs transition-transform duration-200 ${
                           categoriesOpen ? "rotate-180" : ""
                         }`}
                       />
