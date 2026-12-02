@@ -32,3 +32,12 @@ export async function getSingleProduct(
 /*
 ===============================================================================>
 */
+export async function getProducts(query = ""): Promise<ProductType[]> {
+  try {
+    const res = await fetch(`https://ecommerce.routemisr.com/api/v1/products${query}`);
+    const data = await res.json();
+    return data.data ?? [];
+  } catch {
+    return [];
+  }
+}

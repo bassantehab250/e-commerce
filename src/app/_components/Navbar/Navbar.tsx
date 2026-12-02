@@ -18,6 +18,7 @@ import {
   FaChevronDown,
 } from "react-icons/fa6";
 import { signOut, useSession } from "next-auth/react";
+import { CategoryType } from "@/api/types/product.type";
 
 interface Item {
   label: string;
@@ -32,13 +33,7 @@ const navLinks: Item[] = [
   {
     label: "Categories",
     href: "/categories",
-    children: [
-      { label: "All Categories", href: "#" },
-      { label: "Electronics", href: "#" },
-      { label: "Women's Fashion", href: "#" },
-      { label: "Men's Fashion", href: "#" },
-      { label: "Beauty & Health", href: "#" },
-    ],
+    children: [],
   },
   { label: "Brands", href: "/brands" },
 ];
@@ -106,7 +101,7 @@ const Search = ({ className = "", placeholder = "Search products..." }) => (
   </div>
 );
 
-export default function FreshCartNavbar() {
+export default function FreshCartNavbar({ categories }: { categories: CategoryType[] }) {
   const { status } = useSession();
   function handleLogOut(){
     signOut({
@@ -115,7 +110,14 @@ export default function FreshCartNavbar() {
   }
   const [open, setOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+const categoryLinks: Item[] = [
+  { label: "All Categories", href: "/categories" },
+  ...categories.map((c) => ({ label: c.name, href: `/categories/${c._id}` })),
+];
 
+const links: Item[] = navLinks.map((item) =>
+  item.children ? { ...item, children: categoryLinks } : item
+);
   return (
     <>
       {/* Top bar (scrolls away) */}
@@ -177,7 +179,7 @@ export default function FreshCartNavbar() {
           />
 
           <nav className="hidden items-center gap-6 lg:flex">
-            {navLinks.map((item) => (
+            {links.map((item) => (
               <div key={item.href} className="relative">
                 {item.children ? (
                   <>
@@ -270,7 +272,7 @@ export default function FreshCartNavbar() {
           <Search className="flex" />
 
           <nav className="flex flex-col">
-            {navLinks.map((item) => (
+            {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

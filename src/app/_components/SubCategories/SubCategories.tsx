@@ -11,8 +11,6 @@ export default async function SubCategories({ id, categoryName }: { id: string; 
       <Link href="/categories" className="inline-flex items-center gap-3 text-slate-600 hover:text-green-600">
         <FaArrowLeft /> Back to Categories
       </Link>
-      
-
 
 
       <h2 className="mt-6 text-xl font-bold text-slate-900">
